@@ -1,0 +1,159 @@
+/* =========================================================
+   Battery Degradation
+   ========================================================= */
+.bd__layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.bd__chart-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.bd__chart-header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.bd__chart-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.bd__chart-note {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.bd__svg-wrap {
+  background: var(--bg-secondary);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  padding: 8px;
+  overflow: visible;
+}
+
+.bd__svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ─── Table ─── */
+.bd__table-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.bd__table-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.bd__table {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.bd__table-header {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr 1fr;
+  gap: 8px;
+  padding: 10px 14px;
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.bd__table-row {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr 1fr;
+  gap: 8px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 0.85rem;
+  cursor: default;
+  transition: background var(--transition-fast);
+  align-items: center;
+}
+
+.bd__table-row:last-child {
+  border-bottom: none;
+}
+
+.bd__table-row:hover,
+.bd__table-row.is-highlighted {
+  background: var(--bg-card-hover);
+}
+
+.bd__table-year {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.bd__table-cap {
+  color: var(--text-accent);
+  font-weight: 600;
+}
+
+.bd__table-range {
+  color: var(--text-primary);
+  font-weight: 600;
+  font-family: var(--font-display);
+}
+
+.bd__table-loss {
+  color: #ef4444;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.bd__table-loss--zero {
+  color: var(--text-muted);
+}
+
+.bd__footnote {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  padding: 12px;
+  background: var(--bg-secondary);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  font-style: italic;
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 900px) {
+  .bd__layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .bd__table-header,
+  .bd__table-row {
+    grid-template-columns: 1fr 1fr 1fr;
+    font-size: 0.75rem;
+  }
+
+  .bd__table-loss {
+    display: none;
+  }
+}
